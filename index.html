@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mongolian School App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode"> <!-- Start in dark mode as an example of premium feel -->
+    <!-- Login Overlay -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="lang-toggle-login">
+            <button id="login-theme-toggle" class="btn outline icon-btn" title="Toggle Theme">
+                <span class="material-symbols-rounded">dark_mode</span>
+            </button>
+            <button id="login-lang-toggle" class="lang-btn">
+                <span class="material-symbols-rounded">language</span>
+                <span id="login-current-lang">EN</span>
+            </button>
+        </div>
+        <div class="login-card stagger-anim">
+            <div class="logo login-logo">
+                <span class="material-symbols-rounded">school</span>
+                <h1 id="login-title" data-i18n="appTitle">School App</h1>
+            </div>
+            
+            <div class="auth-tabs">
+                <button id="tab-signin" class="auth-tab active" data-i18n="login">Sign In</button>
+                <button id="tab-signup" class="auth-tab" data-i18n="signup">Sign Up</button>
+            </div>
+
+            <!-- Sign In Form -->
+            <div id="form-signin" class="auth-form active">
+                <div class="form-group">
+                    <label data-i18n="email">Email</label>
+                    <input type="email" id="login-email" class="form-input" value="admin@school.mn">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="password">Password</label>
+                    <input type="password" id="login-password" class="form-input" value="admin123">
+                </div>
+                <!-- Error msg -->
+                <p id="login-error" class="error-msg" style="display:none;" data-i18n="invalidLogin">Invalid credentials!</p>
+                
+                <button id="login-btn" class="primary-btn" style="margin-bottom: 1rem;" data-i18n="loginBtn">Log In</button>
+                <button id="google-btn" class="btn outline google-btn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="G" style="width: 18px; margin-right: 8px;">
+                    <span data-i18n="googleLogin">Sign in with Google</span>
+                </button>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="form-signup" class="auth-form" style="display: none;">
+                <div class="form-group row-align-stretch">
+                    <div style="flex: 1;">
+                        <label>English Name</label>
+                        <input type="text" id="reg-name-en" class="form-input" placeholder="John Doe">
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Mongolian Name</label>
+                        <input type="text" id="reg-name-mn" class="form-input" placeholder="Жон Доу">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Account Type</label>
+                    <select id="reg-role" class="form-input" style="padding: 10px;">
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="email">Email</label>
+                    <input type="email" id="reg-email" class="form-input" placeholder="me@school.mn">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="password">Password</label>
+                    <input type="password" id="reg-password" class="form-input" placeholder="Choose a password">
+                </div>
+                <button id="register-btn" class="primary-btn" data-i18n="createAccount">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Main Container -->
+    <div class="app-container" id="app-container" style="display: none;">
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="material-symbols-rounded">school</span>
+                <h1 id="nav-title" data-i18n="appTitle">School App</h1>
+            </div>
+            <ul class="nav-links" id="nav-links"></ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-header">
+                <h2 id="page-title" data-i18n="dashboard">Dashboard</h2>
+                <div class="header-actions">
+                    <button id="app-theme-toggle" class="btn outline icon-btn" title="Toggle Theme">
+                        <span class="material-symbols-rounded">light_mode</span>
+                    </button>
+                    <button id="lang-toggle" class="lang-btn">
+                        <span class="material-symbols-rounded">language</span>
+                        <span id="current-lang">EN</span>
+                    </button>
+                    <button id="logout-btn" class="btn outline" data-i18n="logout">Logout</button>
+                    <div class="user-profile">
+                        <img id="user-avatar" src="" alt="User Profile">
+                        <span id="user-name">Name</span>
+                    </div>
+                </div>
+            </header>
+            <div id="view-container" class="view-container"></div>
+        </main>
+    </div>
+
+    <!-- Modal for Prompts (Classes) -->
+    <div id="prompt-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3 id="modal-title">Prompt</h3>
+            <div class="form-group">
+                <label id="modal-label-en">English Name:</label>
+                <input type="text" id="modal-input-en" class="form-input">
+            </div>
+            <div class="form-group">
+                <label id="modal-label-mn">Mongolian Name:</label>
+                <input type="text" id="modal-input-mn" class="form-input">
+            </div>
+            <div class="modal-actions">
+                <button id="modal-cancel-btn" class="btn outline" data-i18n="cancel">Cancel</button>
+                <button id="modal-save-btn" class="primary-btn" data-i18n="save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Student Editor -->
+    <div id="student-modal" class="modal" style="display: none;">
+        <div class="modal-content large">
+            <h3 id="student-modal-title">Edit Student</h3>
+            <div class="split-layout">
+                <div class="form-section">
+                    <h4>Profile</h4>
+                    <div class="form-group">
+                        <label>English Name:</label>
+                        <input type="text" id="sm-input-en" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Mongolian Name:</label>
+                        <input type="text" id="sm-input-mn" class="form-input">
+                    </div>
+                    <!-- Passwords strictly viewable/editable ideally, but we'll mock simple edits here -->
+                </div>
+                <div class="form-section" id="sm-grades-section">
+                    <h4>Grades Entry</h4>
+                    <div class="form-group row-align-stretch">
+                        <select id="sm-subject-select"></select>
+                        <input type="number" id="sm-grade-input" class="form-input" style="width: 80px;" placeholder="%">
+                        <button id="sm-add-grade-btn" class="btn blue">Add</button>
+                    </div>
+                    <ul id="sm-grades-list" class="grades-list-editor"></ul>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="sm-cancel-btn" class="btn outline" data-i18n="cancel">Cancel</button>
+                <button id="sm-save-btn" class="primary-btn" data-i18n="save">Save Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Timeline Editor -->
+    <div id="timeline-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3 id="timeline-modal-title">Edit Schedule Block</h3>
+            <div class="form-group row-align-stretch">
+                <div style="flex: 1;">
+                    <label>Time Slot:</label>
+                    <input type="text" id="tm-time" class="form-input" placeholder="08:00 - 08:40">
+                </div>
+                <div style="flex: 1;">
+                    <label>Type:</label>
+                    <select id="tm-type" class="form-input" style="padding: 10px;">
+                        <option value="class">Class</option>
+                        <option value="break">Break</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>English Title:</label>
+                <input type="text" id="tm-en" class="form-input">
+            </div>
+            <div class="form-group">
+                <label>Mongolian Title:</label>
+                <input type="text" id="tm-mn" class="form-input">
+            </div>
+            <div class="modal-actions">
+                <button id="tm-cancel-btn" class="btn outline" data-i18n="cancel">Cancel</button>
+                <button id="tm-save-btn" class="primary-btn" data-i18n="save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vercel Speed Insights -->
+    <script>
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
